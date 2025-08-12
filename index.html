@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clarity Studio Photography - Pricing Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            secondary: '#8b5cf6',
+            accent: '#06b6d4'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen gradient-bg">
+  <div class="container mx-auto px-4 py-10">
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.414-1.414A1 1 0 0011.586 3H8.414a1 1 0 00-.707.293L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path></svg>
+      </div>
+      <h1 id="businessName" class="text-4xl md:text-5xl font-bold text-white mb-3">Clarity Studio Photography</h1>
+      <p id="businessTag" class="text-lg text-white/80 max-w-2xl mx-auto">Calculate your perfect photography package with our interactive pricing tool</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+
+        <!-- Services Panel -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <!-- Photography Sessions -->
+          <div class="service-card bg-white rounded-2xl p-6 shadow-xl">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.414-1.414A1 1 0 0011.586 3H8.414a1 1 0 00-.707.293L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-800">Photography Sessions</h3>
+                <p class="text-gray-600">Professional photo sessions</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Session Duration (hours)</label>
+                <input type="range" id="sessionHours" class="slider w-full" min="1" max="8" value="2" oninput="updateCalculation()">
+                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                  <span>1hr</span>
+                  <span id="sessionHoursDisplay" class="font-medium text-primary">2 hours</span>
+                  <span>8hrs</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Rate per Hour: <span id="currencySymbol">$</span><span id="sessionRateDisplay">200</span></label>
+                <input type="range" id="sessionRate" class="slider w-full" min="150" max="250" value="200" oninput="updateCalculation()">
+                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                  <span>$150</span>
+                  <span>$250</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo Editing -->
+          <div class="service-card bg-white rounded-2xl p-6 shadow-xl">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-accent to-primary rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-800">Photo Editing</h3>
+                <p class="text-gray-600">Professional retouching & enhancement</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Number of Images</label>
+                <input type="range" id="editingImages" class="slider w-full" min="0" max="100" value="20" oninput="updateCalculation()">
+                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                  <span>0</span>
+                  <span id="editingImagesDisplay" class="font-medium text-accent">20 images</span>
+                  <span>100</span>
+                </div>
+              </div>
+
+              <div class="bg-gray-50 rounded-lg p-3">
+                <p class="text-sm text-gray-600">Rate: <span class="font-semibold text-gray-800"><span id="currencySymbol2">$</span>50 per image</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo Albums -->
+          <div class="service-card bg-white rounded-2xl p-6 shadow-xl">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-secondary to-accent rounded-lg flex items-center justify-center mr-4">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"></path></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-800">Photo Albums</h3>
+                <p class="text-gray-600">Premium printed albums</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Number of Albums</label>
+                <input type="range" id="albumCount" class="slider w-full" min="0" max="5" value="1" oninput="updateCalculation()">
+                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                  <span>0</span>
+                  <span id="albumCountDisplay" class="font-medium text-secondary">1 album</span>
+                  <span>5</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Album Type</label>
+                <select id="albumType" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" onchange="updateCalculation()">
+                  <option value="100">Standard Album - $100</option>
+                  <option value="200" selected>Premium Album - $200</option>
+                  <option value="300">Luxury Album - $300</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Summary -->
+        <div class="lg:col-span-1">
+          <div class="sticky top-8">
+            <div class="glass-effect rounded-2xl p-6 text-white">
+              <h2 class="text-2xl font-bold mb-6 text-center">Price Summary</h2>
+              <div class="space-y-4 mb-6">
+                <div class="flex justify-between items-center py-2 border-b border-white/20">
+                  <span>Photography Sessions</span>
+                  <span id="sessionTotal" class="font-semibold">$400</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-white/20">
+                  <span>Photo Editing</span>
+                  <span id="editingTotal" class="font-semibold">$1,000</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-white/20">
+                  <span>Photo Albums</span>
+                  <span id="albumTotal" class="font-semibold">$200</span>
+                </div>
+              </div>
+
+              <div class="bg-white/20 rounded-lg p-4 mb-6">
+                <div class="flex justify-between items-center">
+                  <span class="text-lg font-medium">Total Investment</span>
+                  <span id="grandTotal" class="text-3xl font-bold price-display bg-white text-transparent bg-clip-text">$1,600</span>
+                </div>
+              </div>
+
+              <button onclick="generateQuote()" class="w-full bg-white text-primary font-semibold py-3 px-6 rounded-lg hover:bg-gray-100 transition-colors duration-200 shadow-lg">Generate Quote</button>
+
+              <button onclick="resetCalculator()" class="w-full mt-3 bg-white/20 text-white font-medium py-2 px-6 rounded-lg hover:bg-white/30 transition-colors duration-200">Reset Calculator</button>
+            </div>
+
+            <!-- Quote Display -->
+            <div id="quoteDisplay" class="hidden mt-6 bg-white rounded-2xl p-6 shadow-xl">
+              <h3 class="text-xl font-bold text-gray-800 mb-4">Your Custom Quote</h3>
+              <div id="quoteContent" class="text-gray-600 space-y-2"></div>
+              <div class="mt-4 pt-4 border-t border-gray-200">
+                <p class="text-sm text-gray-500">Quote valid for 30 days. Contact us to book your session!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
